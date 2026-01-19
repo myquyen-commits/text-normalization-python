@@ -62,3 +62,21 @@ def normalize_text(text):
 normalized_tokens = normalize_text(text)
 print("-" * 60)
 print("Normalized Tokens from Function:\n", normalized_tokens)
+print("-" * 50)
+print("REGEX EXTRACTION")
+
+# Name
+name_pattern = r"My name is ([A-Z][a-zA-ZÀ-ỹ\s]+)"
+name = re.findall(name_pattern, text)
+
+# Age
+age_pattern = r"(\d{1,2}) years old"
+age = re.findall(age_pattern, text)
+
+# Email
+email_pattern = r"[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}"
+email = re.findall(email_pattern, text)
+
+print("Name:", name)
+print("Age:", age)
+print("Email:", email)
